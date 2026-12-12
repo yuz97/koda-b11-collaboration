@@ -21,9 +21,16 @@ export default function displayHistory() {
     }
 
     historyOrder.forEach((order, i) => {
+        const totalItems = order.items.reduce(
+            (acc, item) => {
+                return item.amount + acc;
+            },
+            0
+        );
         const items = order.items
             .map(item => `${item.name} (${item.amount})`)
-            .join(", ");
+            .join("\n                   ")
+            .concat(`\n                   Total Item${totalItems > 1 ? "s" : ""} (${totalItems})`);
 
         console.log("\n================================");
         console.log(`Order            : ${i + 1}`);
