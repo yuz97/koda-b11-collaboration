@@ -54,6 +54,7 @@ const showMenu = (data) => {
 
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 const menuSelection = async (data, userAnswer) => {
+  console.clear();
   let show = true;
 
   while (show) {
@@ -90,6 +91,7 @@ const menuSelection = async (data, userAnswer) => {
 };
 
 const categories = async (data, userAnswer) => {
+  console.clear();
   let show = true;
 
   while (show) {
@@ -131,6 +133,7 @@ const categories = async (data, userAnswer) => {
         break;
       case 0:
         show = false;
+        console.clear();
         break;
       default:
         console.log("input tidak diterima");
