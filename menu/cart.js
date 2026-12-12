@@ -3,6 +3,7 @@ import { categories } from "./main.js";
 import { cartItems } from "../data/items.js";
 import verifyUserInput from "../utils/verification.js";
 import { menuCategories } from "../data/items.js";
+import { formatRupiah } from "../utils/currency.js";
 
 export default async function cart(prompt) {
   console.log("\n─────────── CART ───────────");
@@ -79,21 +80,6 @@ async function afterCart(prompt) {
   }
 }
 
-function formatRupiah(num, { withDecimal = false } = {}) {
-  const value = Number(num);
-
-  if (num === null || num === undefined || num === "" || Number.isNaN(value)) {
-    return " Rp.0";
-  }
-
-  const isNegative = value < 0;
-  const formattedNumber = new Intl.NumberFormat("id-ID", {
-    minimumFractionDigits: withDecimal ? 2 : 0,
-    maximumFractionDigits: withDecimal ? 2 : 0,
-  }).format(Math.abs(value));
-
-  return ` ${isNegative ? "-" : ""}Rp.${formattedNumber}`;
-}
 async function checkOut(prompt) {
   console.log("\n───────── CHECKOUT ─────────");
 

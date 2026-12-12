@@ -1,8 +1,12 @@
-
+import { formatRupiah } from "../utils/currency.js";
 import { historyOrder } from "../data/items.js";
 
 export function addHistory(trx) {
     historyOrder.push(trx);
+}
+
+function genRecieptId(order) {
+
 }
 
 // Display History
@@ -22,12 +26,15 @@ export default function displayHistory() {
             .join(", ");
 
         console.log("\n================================");
-        console.log("Pesanan       : " + (i + 1));
-        console.log("No. Pesanan   : " + order.orderNo);
-        console.log("Customer      : " + order.customer);
-        console.log("Waktu         : " + order.time);
-        console.log("Item          : " + items);
-        console.log(`Total Bayar   : ${formatRupiah(order.total)}`);
+        console.log(`Order            : ${i + 1}`);
+        console.log(`Order Number     : ${order.orderNo}`);
+        console.log(`Customer         : ${order.customer}`);
+        console.log(`Time             : ${order.time}`);
+        console.log(`Items            : ${items}`);
+        console.log(`Tax(10%)         : ${formatRupiah(order.tax)}`);
+        console.log(`Total to Pay     : ${formatRupiah(order.total)}`);
+        console.log(`Cash             : ${formatRupiah(order.pay)}`)
+        console.log(`Change           : ${formatRupiah(order.change)}`);
         console.log("================================");
     });
 }
