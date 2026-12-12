@@ -27,6 +27,7 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     const idxCart = cartItems.findIndex((item) => item.menu.name === obj.name);
     cartItems[idxCart].jumlah += quantity;
+    cartItems[idxCart].subtotal = cartItems[idxCart].jumlah * obj.price;
   } else {
     const newObj = {};
     newObj.menu = obj;
@@ -48,7 +49,7 @@ const showMenu = (data) => {
     console.log(index + 1 + ". " + item.name + " :" + formatRupiah(item.price));
   });
   console.log("\n=============================================");
-  console.log("Ketik 'keluar' untuk kembali ke main menu\n");
+  console.log("Type 'exit' to go back to the main menu\n");
   // console.log(items)
 };
 
@@ -60,8 +61,8 @@ const menuSelection = async (data, userAnswer) => {
   while (show) {
     showMenu(data);
     const [item] = Object.values(data);
-    const answer = await userAnswer("Pilih menu pilihan anda : ");
-    if (answer === "keluar") {
+    const answer = await userAnswer("Please enter your menu choice: ");
+    if (answer === "exit") {
       show = false;
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
@@ -70,20 +71,20 @@ const menuSelection = async (data, userAnswer) => {
         const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
           addToCart(itemSelect, quan);
-          console.log("Berhasil ditambahkan ke Keranjang");
+          console.log("Menu successfully added to cart!");
           const cont = (
-            await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ")
+            await userAnswer("Do you want add another menu ? (yes/no) : ")
           )
             .trim()
             .toLowerCase();
-          if (cont === "tidak" || cont === "t") {
+          if (cont === "no" || cont === "n") {
             show = false;
           }
         } else {
-          console.log("Jumlah tidak valid");
+          console.log("Invalid quantity");
         }
       } else {
-        console.log("Pilihan tidak ada!!");
+        console.log("Invalid option");
       }
     }
     console.clear();
@@ -102,10 +103,10 @@ const categories = async (data, userAnswer) => {
       const [category] = Object.keys(menuData);
       console.log(`${index + 1}. ${category}`);
     });
-    console.log(" │   0. Keluar          │");
+    console.log(" │   0. Exit          │");
     console.log("  ====================== \n");
 
-    const answer = parseInt(await userAnswer("Pilih kategori: "));
+    const answer = parseInt(await userAnswer("Choose your category menu: "));
     switch (answer) {
       case 1:
         await menuSelection(data[0], userAnswer);
@@ -136,7 +137,9 @@ const categories = async (data, userAnswer) => {
         console.clear();
         break;
       default:
-        console.log("input tidak diterima");
+        console.log(
+          "Your input does not match on any category menu. Please enter again!",
+        );
         break;
     }
   }
