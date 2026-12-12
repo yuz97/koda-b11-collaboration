@@ -84,40 +84,18 @@ async function checkOut(prompt) {
   console.log("\n───────── CHECKOUT ─────────");
 
   const rateTax = 0.1;
-  // const subTotalOrder = cartItems.reduce(
-  //   (total, item) => total + item.subtotal,
-  //   0,
-  // );
-  // const tax = Math.round(subTotalOrder * rateTax);
-  // const grandTotal = subTotalOrder + tax;
+  const subTotalOrder = cartItems.reduce(
+    (total, item) => total + item.subtotal,
+    0,
+  );
+  const tax = Math.round(subTotalOrder * rateTax);
+  const grandTotal = subTotalOrder + tax;
 
-  // cartItems.forEach(({ menu, jumlah, subtotal }, index) => {
-  //   console.log(
-  //     `${index + 1}. ${menu.name} (${jumlah} x ${formatRupiah(menu.price)}) = ${formatRupiah(subtotal)}`,
-  //   );
-  // });
-  // console.log("-------------------------------");
-  // console.log(`Total Belanja : ${formatRupiah(subTotalOrder)}`);
-  // console.log(`PB1 (10%)     : ${formatRupiah(tax)}`);
-  // console.log(`Total Bayar   : ${formatRupiah(grandTotal)}`);
-  // console.log("===============================\n");
-  let totalItem = 0;
-  let totalHarga = 0;
-  let tax = 0;
-  let grandTotal = 0;
-  for (let i = 0; i < cartItems.length; i++) {
-    const item = cartItems[i];
-    const subTotal = item.menu.price * item.jumlah;
-    totalItem = totalItem + item.jumlah;
-    totalHarga = totalHarga + subTotal;
-    tax = Math.round(subTotal * rateTax);
-    grandTotal = totalHarga + tax;
-
+  cartItems.forEach(({ menu, jumlah, subtotal }, index) => {
     console.log(
-      `${i + 1}. ${item.menu.name} ${item.jumlah} x ${formatRupiah(item.menu.price)} = ${formatRupiah(subTotal)}`,
+      `${index + 1}. ${menu.name} (${jumlah} x ${formatRupiah(menu.price)}) = ${formatRupiah(subtotal)}`,
     );
-  }
-
+  });
   console.log("-------------------------------");
   console.log(`Total Order : ${formatRupiah(subTotalOrder)}`);
   console.log(`PB1 (10%)     : ${formatRupiah(tax)}`);
@@ -166,7 +144,7 @@ async function checkOut(prompt) {
       price: menu.price,
       amount: jumlah,
     })),
-    subtotal: totalHarga,
+    subtotal: subTotalOrder,
     tax,
     total: grandTotal,
     pay,
